@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { parseLei, today, type Budget, type Payment } from "@/lib/budget";
 import { update, uid } from "@/lib/store";
-import { Medal } from "./ui";
+import { Medal, calm, pop, shake } from "./ui";
 
 const METHODS: Payment["method"][] = ["Card", "Cash", "Tichete", "Transfer"];
 
@@ -28,9 +28,10 @@ export function AddSheet({ budget, editing, onClose }: { budget: Budget; editing
   }, [budget]);
 
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (calm()) return;
     gsap.from(".scrim", { opacity: 0, duration: 0.25, ease: "power2.out" });
     gsap.from(".sheet", { yPercent: 100, duration: 0.45, ease: "expo.out" });
+    gsap.from(".sheet-inner > *", { y: 20, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.04, delay: 0.12 });
   }, { scope: root });
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export function AddSheet({ budget, editing, onClose }: { budget: Budget; editing
   }, []);
 
   function close() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return onClose();
+    if (calm()) return onClose();
     gsap.to(root.current!.querySelector(".sheet"), { yPercent: 100, duration: 0.25, ease: "power2.in", onComplete: onClose });
     gsap.to(root.current!.querySelector(".scrim"), { opacity: 0, duration: 0.25 });
   }
@@ -54,7 +55,13 @@ export function AddSheet({ budget, editing, onClose }: { budget: Budget; editing
   function save(e: React.FormEvent) {
     e.preventDefault();
     setTried(true);
-    if (value === null || !categoryId || !date) return;
+    if (value === null || !categoryId || !date) {
+      shake([value === null ? amountRef.current : null, !categoryId ? root.current!.querySelector(".catgrid") : null, !date ? document.getElementById("date") : null]);
+      const first = value === null ? amountRef.current : !categoryId ? root.current!.querySelector<HTMLElement>(".catgrid") : document.getElementById("date");
+      first?.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+      if (first instanceof HTMLInputElement) first.focus({ preventScroll: true });
+      return;
+    }
     const p: Payment = { id: editing?.id ?? uid(), date, amount: value, categoryId, note: note.trim(), who, method };
     update((b) => ({
       ...b,
@@ -90,7 +97,7 @@ export function AddSheet({ budget, editing, onClose }: { budget: Budget; editing
             <legend style={{ fontWeight: 600, fontSize: 16, marginBottom: 8 }}>Pe ce</legend>
             <div className="catgrid">
               {cats.map((c) => (
-                <button type="button" key={c.id} className="catpick" aria-pressed={categoryId === c.id} onClick={() => setCategoryId(c.id)}>
+                <button type="button" key={c.id} className="catpick" aria-pressed={categoryId === c.id} onClick={(e) => { pop(e.currentTarget.querySelector(".medal")); setCategoryId(c.id); }}>
                   <Medal art={c.art} ink={c.ink} />
                   <span>{c.name}</span>
                 </button>
@@ -99,20 +106,20 @@ export function AddSheet({ budget, editing, onClose }: { budget: Budget; editing
             {catError && <p className="err">{catError}</p>}
           </fieldset>
 
-          <div className="field">
+          {budget.people[1] && <div className="field">
             <span>Cine a plătit</span>
             <div className="chips">
               {budget.people.map((name, i) => (
-                <button type="button" key={i} className="chip" aria-pressed={who === i} onClick={() => setWho(i as 0 | 1)}>{name}</button>
+                <button type="button" key={i} className="chip" aria-pressed={who === i} onClick={(e) => { pop(e.currentTarget); setWho(i as 0 | 1); }}>{name}</button>
               ))}
             </div>
-          </div>
+          </div>}
 
           <div className="field">
             <span>Cum ai plătit</span>
             <div className="chips">
               {METHODS.map((m) => (
-                <button type="button" key={m} className="chip" aria-pressed={method === m} onClick={() => setMethod(m)}>
+                <button type="button" key={m} className="chip" aria-pressed={method === m} onClick={(e) => { pop(e.currentTarget); setMethod(m); }}>
                   {m === "Tichete" ? "Tichete de masă" : m}
                 </button>
               ))}

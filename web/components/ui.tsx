@@ -2,6 +2,7 @@
 import { useMemo, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { fmt, type Category } from "@/lib/budget";
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
@@ -9,7 +10,46 @@ export const IconCheck = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, DrawSVGPlugin);
+
+export const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Screen entrance: blur-in crossfade, then the rows settle in one after another, the guilloche draws itself. */
+export function Reveal({ children }: { children: React.ReactNode }) {
+  const el = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    if (calm()) return;
+    const q = gsap.utils.selector(el);
+    gsap.timeline({ defaults: { ease: "power3.out" } })
+      .from(el.current, { opacity: 0, filter: "blur(6px)", duration: 0.35, clearProps: "filter" })
+      .from(q(".head > :not(.band), h2, .row, .note, .callout, .empty, .btnrow, .field, .catgrid"),
+        { y: 16, opacity: 0, duration: 0.55, stagger: { amount: 0.45 } }, 0.05)
+      .from(q(".band path"), { drawSVG: 0, duration: 1.8, ease: "power2.inOut", stagger: 0.18 }, 0);
+  }, { scope: el });
+  return <div ref={el}>{children}</div>;
+}
+
+/** Progress fill: grows from empty on first paint and glides to each new value. */
+export function Fill({ value, color }: { value: number; color?: string }) {
+  const el = useRef<HTMLSpanElement>(null);
+  const first = useRef(true);
+  useGSAP(() => {
+    gsap.to(el.current, { scaleX: value, duration: calm() ? 0 : 0.9, ease: "expo.out", delay: first.current ? 0.25 : 0 });
+    first.current = false;
+  }, { dependencies: [value] });
+  return <span ref={el} style={{ background: color, transform: "scaleX(0)", transformOrigin: "left" }} />;
+}
+
+/** Small springy confirmation on the thing just pressed. */
+export function pop(node: Element | null) {
+  if (node && !calm()) gsap.fromTo(node, { scale: 0.86 }, { scale: 1, duration: 0.45, ease: "back.out(3)", overwrite: true });
+}
+
+/** Side-to-side nudge on a field that needs fixing. */
+export function shake(nodes: (Element | null)[]) {
+  const t = nodes.filter(Boolean) as Element[];
+  if (t.length && !calm()) gsap.fromTo(t, { x: 0 }, { keyframes: { x: [-8, 8, -5, 5, 0] }, duration: 0.4, ease: "power1.inOut" });
+}
 
 /** The banknote-engraved illustration on its paper disc, over a small rosette in the category's ink. */
 export function Medal({ art, size, alt = "", ink }: { art: string; size?: "big"; alt?: string; ink?: Category["ink"] }) {
@@ -68,8 +108,7 @@ export function Counter({ value }: { value: number }) {
     if (!node) return;
     const state = { v: shown.current };
     const write = () => (node.textContent = fmt(Math.round(state.v)).replace(" lei", ""));
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || state.v === value) {
+    if (calm() || state.v === value) {
       state.v = value;
       write();
     } else {

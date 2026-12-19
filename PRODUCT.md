@@ -20,7 +20,7 @@ A family budget in lei: set a monthly budget per category, note each payment in 
 
 ## Positioning
 
-Built for Romania, unlike generic trackers such as Spendee, sBudget and Just Expenses. Categories, yearly costs (RCA, ITP, rovinietă, impozite), meal vouchers and child allowance are already there. It shows who paid, for couples. Data never leaves the phone, and it is a one-time payment, not a subscription.
+Built for Romania, unlike generic trackers such as Spendee, sBudget and Just Expenses. Categories, yearly costs (RCA, ITP, rovinietă, impozite), meal vouchers and child allowance are already there. It shows who paid, for couples. Data never leaves the phone, and buyers choose monthly, yearly or a one-time lifetime unlock.
 
 ## Operating Context
 
@@ -30,7 +30,7 @@ Built for Romania, unlike generic trackers such as Spendee, sBudget and Just Exp
 
 ## Capabilities and Constraints
 
-- **Monetisation:** free for 1 month, then a one-time unlock. The price is undecided; 49 lei is the working figure.
+- **Monetisation (user decision, 2026-12-19):** a 30-day free trial with no card, then an App-Store-style plan picker: 9,99 lei/month, 59 lei/year (recommended), 99 lei lifetime. Prices live in `PLANS` in `web/lib/budget.ts`. First run is a short questionnaire (household, names, income, monthly payments, goal) that shapes the budget, then the plan picker.
 - **Data:** local-only, with no accounts and no server copy of budget data, so there is no GDPR processing of finances. The risk is that data is lost if the phone is lost, so export and backup are required.
 - **Payments:** need the user's company (PFA or SRL) before going live. Until then, run a waitlist.
 - **Language:** Romanian only; all amounts are in lei.
@@ -47,7 +47,7 @@ Built for Romania, unlike generic trackers such as Spendee, sBudget and Just Exp
 2. "What's left this month" is always the first answer the app gives.
 3. The money stays private: nothing leaves the device unless the user exports it.
 4. Speak like a Romanian household, not a bank: lei, întreținere, rate, tichete.
-5. Pay once, own it.
+5. No surprise charges: nothing is billed automatically, and data stays readable and exportable after the trial.
 
 ## Accessibility & Inclusion
 
