@@ -269,6 +269,11 @@ Three hypotrochoid curves (0.55 stroke, 50% opacity, the band itself at 55%) in 
 ### Rolling counter (signature motion)
 The "Rămas" figure rolls from the old value to the new one like a fuel-pump counter (GSAP, 0.9s, expo.out). The add sheet rises with GSAP (0.45s expo.out, scrim fades in 0.25s) and drops in 0.25s power2.in. With reduced motion, the figure jumps and the sheet appears and closes instantly.
 
+### Questionnaire (first run)
+One question per screen: a sticky bar with a 44px back button and a 6px progress meter, a headline, a lead, then ledger-style choice rows (56px medal, 18px label, a 28px tick: circle for one answer, rounded square for several; ticked = ink fill). The primary button sits in a fixed footer over a 1px rule. Steps slide in from the side they were reached from (48px, blur 6px, GSAP). The summary step ticks three green checks, then lists the computed figures as rows.
+### Plan picker (paywall)
+Guilloche head with a close button (except at the end of the questionnaire), the goal-specific headline, three perk rows, a "Cum merge" timeline (green dot for today, ink rings, 2px rule between), then plan rows: the one boxed control besides callouts (sheet fill, 10px radius, 2px ink border and a filled radio when chosen; "Recomandat" is a green pill). The button and the no-card line stay pinned at the bottom over a 1px rule.
+
 ## Do's and Don'ts
 
 ### Do:

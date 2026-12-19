@@ -1,11 +1,11 @@
 "use client";
 import { useRef, useState } from "react";
 import {
-  ART, MONTHS, essentialPerMonth, fmt, incomeTotal, monthKey, monthView, parseLei, round, toCsv, trialDaysLeft,
+  ART, MONTHS, PLANS, essentialPerMonth, fmt, incomeTotal, monthKey, monthView, parseLei, round, toCsv, trialDaysLeft,
   yearlyPerMonth, type Budget, type Category, type Ink, type Payment,
 } from "@/lib/budget";
 import { replaceAll, storageProblem, uid, update } from "@/lib/store";
-import { Counter, Guilloche, IconCheck, IconNext, IconPrev, Medal, inkVar } from "./ui";
+import { Counter, Fill, Guilloche, IconCheck, IconNext, IconPrev, Medal, inkVar, pop } from "./ui";
 
 export type Ym = { y: number; m: number };
 
@@ -52,7 +52,8 @@ const usedState = (used: number) => (used > 1 ? "over" : used >= 0.85 ? "near" :
 
 /* ---------------- Luna ---------------- */
 
-export function MonthScreen({ b, ym, setYm, now }: { b: Budget; ym: Ym; setYm: (v: Ym) => void; now: Ym }) {
+export function MonthScreen({ b, ym, setYm, now, onPlans }: { b: Budget; ym: Ym; setYm: (v: Ym) => void; now: Ym; onPlans: () => void }) {
+  const days = trialDaysLeft(b);
   const v = monthView(b, ym.y, ym.m);
   const isNow = ym.y === now.y && ym.m === now.m;
   const rows = v.byCategory
@@ -74,17 +75,23 @@ export function MonthScreen({ b, ym, setYm, now }: { b: Budget; ym: Ym; setYm: (
         </p>
         <p className="left-sub num">Venit {fmt(v.income)} · cheltuit {fmt(v.spent)}</p>
         <div className={`meter${v.spent > v.income && v.income > 0 ? " over" : ""}`} role="img" aria-label={`Ai cheltuit ${Math.round(fill * 100)}% din venit`}>
-          <span style={{ transform: `scaleX(${fill})` }} />
+          <Fill value={fill} />
         </div>
       </header>
 
       {storageProblem() && <p className="callout warn">Telefonul nu lasă aplicația să salveze. Ieși din modul privat al browserului, altfel plățile se pierd la închidere.</p>}
+      {days > 0 && days <= 5 && (
+        <div className="callout">
+          <p style={{ margin: 0 }}>Mai ai {days} {days === 1 ? "zi gratuită" : "zile gratuite"}. Tot ce ai scris rămâne la tine, oricum alegi.</p>
+          <button className="btn" style={{ marginTop: 12 }} onClick={onPlans}>Vezi planurile</button>
+        </div>
+      )}
       {v.income === 0 && <p className="callout">Scrie venitul vostru în <b>Buget</b> ca să vezi cât rămâne.</p>}
 
       {!anyPayment && (
         <div className="empty">
           <Medal art="caiet" size="big" />
-          <p>Nicio plată în {MONTHS[ym.m - 1].toLowerCase()}. Apasă butonul negru de jos imediat după ce plătești ceva.</p>
+          <p>Nicio plată în {MONTHS[ym.m - 1].toLowerCase()}. Apasă butonul + de jos imediat după ce plătești ceva.</p>
         </div>
       )}
 
@@ -102,7 +109,7 @@ export function MonthScreen({ b, ym, setYm, now }: { b: Budget; ym: Ym; setYm: (
                 </div>
               </div>
               <div className="meta num">{fmt(spent)} din {fmt(cat.budget)}</div>
-              <div className="bar"><span style={{ width: `${Math.min(used, 1) * 100}%`, background: used > 1 ? "var(--over)" : inkVar(cat) }} /></div>
+              <div className="bar"><Fill value={Math.min(used, 1)} color={used > 1 ? "var(--over)" : inkVar(cat)} /></div>
             </div>
           </li>
         ))}
@@ -135,7 +142,7 @@ export function MonthScreen({ b, ym, setYm, now }: { b: Budget; ym: Ym; setYm: (
         <div>
           <div className="name num">{fmt(b.emergency.saved)} din {fmt(target)}</div>
           <div className="meta">{b.emergency.months} luni de cheltuieli esențiale</div>
-          <div className="bar"><span style={{ width: `${target ? Math.min(b.emergency.saved / target, 1) * 100 : 0}%`, background: "var(--verde)" }} /></div>
+          <div className="bar"><Fill value={target ? Math.min(b.emergency.saved / target, 1) : 0} color="var(--verde)" /></div>
         </div>
         <div className="amount num">{target ? Math.round((b.emergency.saved / target) * 100) : 0}%</div>
       </div>
@@ -171,7 +178,7 @@ export function PaymentsScreen({ b, ym, setYm, now, onEdit }: { b: Budget; ym: Y
                   <div>
                     <div className="name">{p.note || c?.name || "Fără categorie"}</div>
                     <div className="meta">
-                      {p.note ? (c?.name ?? "Fără categorie") + " · " : ""}{b.people[p.who]} · {p.method === "Tichete" ? "tichete de masă" : p.method.toLowerCase()}
+                      {p.note ? (c?.name ?? "Fără categorie") + " · " : ""}{b.people[1] ? `${b.people[p.who]} · ` : ""}{p.method === "Tichete" ? "tichete de masă" : p.method.toLowerCase()}
                       {p.deletedAt && " · ștearsă"}
                     </div>
                   </div>
@@ -209,11 +216,11 @@ export function BudgetScreen({ b }: { b: Budget }) {
 
   return (
     <>
-      <header className="head"><h1 style={{ fontSize: 28, margin: 0 }}>Buget</h1></header>
+      <header className="head page-head"><h1 className="title">Buget</h1><p className="lead">Cât intră și cât vrei să cheltui pe fiecare lucru.</p></header>
 
       <h2>Venitul pe lună</h2>
       <ul className="list">
-        {b.people.map((name, i) => (
+        {b.people.map((name, i) => !name && i > 0 ? null : (
           <li key={i} className="row">
             <Medal art="portofel" />
             <div><div className="name">{name}</div><div className="meta">salariu net</div></div>
@@ -228,8 +235,11 @@ export function BudgetScreen({ b }: { b: Budget }) {
               <input id={`extra-name-${i}`} aria-label="Numele venitului" className="input" value={e.name}
                 onChange={(ev) => update((x) => ({ ...x, extraIncome: x.extraIncome.map((y, j) => (j === i ? { ...y, name: ev.target.value } : y)) }))} />
             </div>
-            <MoneyField id={`extra-${i}`} label={e.name} value={e.amount}
-              onCommit={(n) => update((x) => ({ ...x, extraIncome: x.extraIncome.map((y, j) => (j === i ? { ...y, amount: n } : y)) }))} />
+            <div style={{ display: "grid", gap: 8, justifyItems: "end" }}>
+              <MoneyField id={`extra-${i}`} label={e.name} value={e.amount}
+                onCommit={(n) => update((x) => ({ ...x, extraIncome: x.extraIncome.map((y, j) => (j === i ? { ...y, amount: n } : y)) }))} />
+              <button className="btn" style={{ minHeight: 44 }} onClick={() => update((x) => ({ ...x, extraIncome: x.extraIncome.filter((_, j) => j !== i) }))}>Scoate</button>
+            </div>
           </li>
         ))}
       </ul>
@@ -251,11 +261,15 @@ export function BudgetScreen({ b }: { b: Budget }) {
             <Medal art={c.art} ink={c.ink} />
             <div>
               <div className="name">{c.name}</div>
-              <button className="chip" style={{ marginTop: 8 }} aria-pressed={c.essential} onClick={() => setCat(c.id, { essential: !c.essential })}>
+              <button className="chip" style={{ marginTop: 8 }} aria-pressed={c.essential} onClick={(e) => { pop(e.currentTarget); setCat(c.id, { essential: !c.essential }); }}>
                 {c.essential ? <><IconCheck />Esențial</> : "Nu e esențial"}
               </button>
             </div>
-            <MoneyField id={`budget-${c.id}`} label={`Buget pentru ${c.name}`} value={c.budget} onCommit={(n) => setCat(c.id, { budget: n })} />
+            <div style={{ display: "grid", gap: 8, justifyItems: "end" }}>
+              <MoneyField id={`budget-${c.id}`} label={`Buget pentru ${c.name}`} value={c.budget} onCommit={(n) => setCat(c.id, { budget: n })} />
+              <button className="btn" style={{ minHeight: 44 }} aria-label={`Scoate categoria ${c.name}`}
+                onClick={() => update((x) => ({ ...x, categories: x.categories.filter((y) => y.id !== c.id) }))}>Scoate</button>
+            </div>
           </li>
         ))}
       </ul>
@@ -267,7 +281,7 @@ export function BudgetScreen({ b }: { b: Budget }) {
       </label>
       <div className="catgrid" role="group" aria-label="Alege desenul">
         {ART.map((a) => (
-          <button key={a} type="button" className="catpick" aria-pressed={newArt === a} onClick={() => setNewArt(a)} aria-label={a}>
+          <button key={a} type="button" className="catpick" aria-pressed={newArt === a} onClick={(e) => { pop(e.currentTarget.querySelector(".medal")); setNewArt(a); }} aria-label={a}>
             <Medal art={a} />
           </button>
         ))}
@@ -291,7 +305,7 @@ function download(name: string, text: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function MoreScreen({ b }: { b: Budget }) {
+export function MoreScreen({ b, onPlans }: { b: Budget; onPlans: () => void }) {
   const file = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState("");
   const days = trialDaysLeft(b);
@@ -299,11 +313,11 @@ export function MoreScreen({ b }: { b: Budget }) {
 
   return (
     <>
-      <header className="head"><h1 style={{ fontSize: 28, margin: 0 }}>Mai mult</h1></header>
+      <header className="head page-head"><h1 className="title">Mai mult</h1><p className="lead">Cine sunteți, costurile de peste an și copiile datelor.</p></header>
 
       <h2>Cine sunteți</h2>
       {b.people.map((name, i) => (
-        <label key={i} className="field"><span>{i === 0 ? "Tu" : "Partenerul"}</span>
+        <label key={i} className="field"><span>{i === 0 ? "Tu" : "Partenerul (gol dacă ții bugetul singur)"}</span>
           <input id={`person-${i}`} className="input" value={name}
             onChange={(e) => update((x) => { const p = [...x.people] as [string, string]; p[i] = e.target.value; return { ...x, people: p }; })} />
         </label>
@@ -370,52 +384,17 @@ export function MoreScreen({ b }: { b: Budget }) {
       {msg && <p className="note" role="status">{msg}</p>}
 
       <h2>Aplicația</h2>
-      <p className="note">
-        {days > 0
-          ? `Mai ai ${days} ${days === 1 ? "zi" : "zile"} gratuite. După aceea, aplicația se deblochează cu o singură plată, fără abonament.`
-          : "Perioada gratuită s-a terminat. Poți vedea și descărca tot ce ai scris."}
-      </p>
+      <div className="row" style={{ gridTemplateColumns: "56px 1fr", borderTop: "1px solid var(--rule)" }}>
+        <Medal art="card" />
+        <div>
+          <div className="name">{b.plan ? `Planul ales: ${PLANS.find((p) => p.id === b.plan)?.name}` : "Niciun plan ales"}</div>
+          <div className="meta">
+            {days > 0 ? `Mai ai ${days} ${days === 1 ? "zi gratuită" : "zile gratuite"}.` : "Perioada gratuită s-a terminat. Poți vedea și descărca tot ce ai scris."}
+          </div>
+        </div>
+      </div>
+      <div className="btnrow"><button className="btn" onClick={onPlans}>Vezi planurile</button></div>
       <p className="note">Ca să o ai ca pe o aplicație: în browser, alege „Adaugă pe ecranul principal”.</p>
     </>
-  );
-}
-
-/* ---------------- first run ---------------- */
-
-export function Welcome({ onDone }: { onDone: () => void }) {
-  const [names, setNames] = useState<[string, string]>(["", ""]);
-  const [inc, setInc] = useState(["", ""]);
-  return (
-    <div style={{ paddingTop: "calc(16px + env(safe-area-inset-top))" }}>
-      <div className="hero-art">
-        <Medal art="bloc" /><Medal art="cos" /><Medal art="borcan" />
-      </div>
-      <h1 className="title">Bugetul familiei, în lei</h1>
-      <p className="lead">Vezi în fiecare zi cât v-a rămas luna asta. Notezi o plată în câteva secunde, iar datele rămân doar pe telefonul tău.</p>
-      <form onSubmit={(e) => {
-        e.preventDefault();
-        update((x) => ({
-          ...x,
-          people: [names[0].trim() || "Eu", names[1].trim() || "Partenerul"],
-          income: inc.map((s) => parseLei(s) ?? 0),
-        }));
-        onDone();
-      }}>
-        {[0, 1].map((i) => (
-          <div key={i} className="row" style={{ gridTemplateColumns: "1fr 1fr", alignItems: "end", borderTop: i === 0 ? "1px solid var(--rule)" : undefined }}>
-            <label className="field" style={{ margin: 0 }}><span>{i === 0 ? "Numele tău" : "Partenerul"}</span>
-              <input id={`w-name-${i}`} className="input" value={names[i]} autoComplete={i === 0 ? "given-name" : "off"}
-                onChange={(e) => setNames((n) => { const c = [...n] as [string, string]; c[i] = e.target.value; return c; })} />
-            </label>
-            <label className="field" style={{ margin: 0 }}><span>Salariu net (lei)</span>
-              <input id={`w-inc-${i}`} className="input num" inputMode="decimal" value={inc[i]} placeholder="0"
-                onChange={(e) => setInc((n) => { const c = [...n]; c[i] = e.target.value; return c; })} />
-            </label>
-          </div>
-        ))}
-        <p className="note">Dacă ții bugetul singur, lasă partenerul gol. Categoriile sunt deja puse: întreținere, curent, gaz, mâncare, rate și altele. Le poți schimba oricând în Buget.</p>
-        <button className="btn primary" type="submit">Începe</button>
-      </form>
-    </div>
   );
 }

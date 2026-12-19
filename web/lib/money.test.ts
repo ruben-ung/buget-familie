@@ -43,3 +43,19 @@ const csv = toCsv(b);
 assert.ok(csv.includes('"03.01.2027"') && !csv.includes("400"));
 
 console.log("budget tests ok");
+
+// questionnaire: a single person with no car and no kids
+{
+  const { fromAnswers, newBudget: nb, incomeTotal } = await import("./budget.ts");
+  const solo = fromAnswers(nb(), { who: "eu", names: ["Ana ", "Ion"], income: [4000, 3000], extra: 0, pays: ["chirie"], goal: "unde", plan: "anual" });
+  assert.deepEqual(solo.people, ["Ana", ""]);
+  assert.deepEqual(solo.income, [4000, 0]);
+  assert.ok(!solo.categories.some((c) => ["benzina", "scoala", "copii", "intretinere"].includes(c.id)));
+  assert.ok(solo.categories.some((c) => c.id === "chirie"));
+  assert.ok(!solo.yearly.some((y) => ["rca", "rechizite"].includes(y.id)));
+  assert.ok(solo.categories.reduce((s, c) => s + c.budget, 0) <= incomeTotal(solo), "budgets fit the income");
+  const fam = fromAnswers(nb(), { who: "copii", names: ["A", "B"], income: [9000, 8000], extra: 300, pays: ["masina"], goal: "minus", plan: "viata" });
+  assert.ok(fam.categories.some((c) => c.id === "scoala") && fam.yearly.some((y) => y.id === "rca"));
+  assert.equal(incomeTotal(fam), 17300);
+  console.log("questionnaire tests ok");
+}

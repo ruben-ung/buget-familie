@@ -34,7 +34,19 @@ export type Budget = {
   yearly: Yearly[];
   emergency: { months: number; saved: number };
   firstOpen: string; // ISO date, starts the free month
+  plan?: PlanId; // chosen on the paywall; nothing is charged until payments go live
+  goal?: Goal;
 };
+
+export type PlanId = "lunar" | "anual" | "viata";
+export type Goal = "unde" | "economii" | "minus";
+
+// shortcut: prices live here only; when payments go live (needs PFA/SRL) the checkout must read the same table
+export const PLANS: { id: PlanId; name: string; price: string; detail: string }[] = [
+  { id: "anual", name: "Anual", price: "59 lei pe an", detail: "4,92 lei pe lună" },
+  { id: "lunar", name: "Lunar", price: "9,99 lei pe lună", detail: "Te oprești când vrei" },
+  { id: "viata", name: "Pe viață", price: "99 lei o singură dată", detail: "Fără abonament" },
+];
 
 export const ART = [
   "bloc", "cheie", "aragaz", "radiator", "bec", "robinet", "router", "cos", "livrare", "masina", "autobuz", "ghiozdan",
@@ -196,4 +208,53 @@ export function toCsv(b: Budget): string {
     rows.push([q(`${d}.${m}.${y}`), q(p.note), q(cat.get(p.categoryId) ?? "Fără categorie"), String(p.amount).replace(".", ","), q(b.people[p.who]), q(p.method)].join(";"));
   }
   return "﻿" + rows.join("\r\n"); // BOM + semicolons: Excel in Romanian opens it with diacritics and columns intact
+}
+
+/* ---------- first-run questionnaire ---------- */
+
+export type Household = "eu" | "doi" | "copii";
+export type Answers = {
+  who: Household;
+  names: [string, string];
+  income: [number, number];
+  extra: number; // alocație, tichete, chirie primită
+  pays: string[]; // ids from PAYS
+  goal: Goal;
+  plan: PlanId;
+};
+
+/** What the household pays for; anything left unticked drops its categories and yearly costs. */
+export const PAYS: { id: string; label: string; art: string; cats: string[]; yearly?: string[] }[] = [
+  { id: "chirie", label: "Chirie sau rată la casă", art: "cheie", cats: ["chirie"] },
+  { id: "bloc", label: "Întreținere la bloc", art: "bloc", cats: ["intretinere"] },
+  { id: "masina", label: "Mașină", art: "masina", cats: ["benzina"], yearly: ["rca", "itp", "rovinieta", "impozit-masina"] },
+  { id: "credit", label: "Credit la bancă sau IFN", art: "card", cats: ["rate"] },
+  { id: "transport", label: "Transport în comun, taxi", art: "autobuz", cats: ["transport"] },
+  { id: "abonamente", label: "Abonamente (Netflix, sală)", art: "casti", cats: ["abonamente"] },
+];
+
+export function fromAnswers(x: Budget, a: Answers, now = new Date()): Budget {
+  const couple = a.who !== "eu";
+  const dropCats = new Set<string>();
+  const dropYearly = new Set<string>();
+  for (const p of PAYS) if (!a.pays.includes(p.id)) { p.cats.forEach((id) => dropCats.add(id)); p.yearly?.forEach((id) => dropYearly.add(id)); }
+  if (a.who !== "copii") { dropCats.add("scoala"); dropCats.add("copii"); dropYearly.add("rechizite"); }
+
+  const income = [a.income[0], couple ? a.income[1] : 0];
+  const total = income[0] + income[1] + a.extra;
+  const kept = x.categories.filter((c) => !dropCats.has(c.id));
+  const planned = kept.reduce((s, c) => s + c.budget, 0);
+  // the starter budgets assume two incomes; shrink them to fit what this household earns
+  const k = total > 0 && planned > total ? total / planned : 1;
+  return {
+    ...x,
+    people: [a.names[0].trim(), couple ? a.names[1].trim() : ""],
+    income,
+    extraIncome: a.extra > 0 ? [{ name: "Alte venituri", amount: a.extra }] : [],
+    categories: kept.map((c) => ({ ...c, budget: Math.floor((c.budget * k) / 10) * 10 })),
+    yearly: x.yearly.filter((y) => !dropYearly.has(y.id)),
+    firstOpen: today(now),
+    plan: a.plan,
+    goal: a.goal,
+  };
 }
