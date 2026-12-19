@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T11:12:31+00:00",
+  "title": "Design System: Bugetul familiei",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Bone Security Paper",
+        "canonical": "oklch(94.9% 0.011 90)",
+        "tonalRamp": [
+          "oklch(15% 0.003 90)",
+          "oklch(25% 0.005 90)",
+          "oklch(37% 0.007 90)",
+          "oklch(50% 0.01 90)",
+          "oklch(62% 0.01 90)",
+          "oklch(74% 0.007 90)",
+          "oklch(85% 0.005 90)",
+          "oklch(95% 0.003 90)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Raised Sheet",
+        "canonical": "oklch(98.0% 0.005 118)",
+        "tonalRamp": [
+          "oklch(15% 0.001 118)",
+          "oklch(25% 0.002 118)",
+          "oklch(37% 0.003 118)",
+          "oklch(50% 0.005 118)",
+          "oklch(62% 0.004 118)",
+          "oklch(74% 0.003 118)",
+          "oklch(85% 0.002 118)",
+          "oklch(95% 0.001 118)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Banknote Ink",
+        "canonical": "oklch(20.4% 0.007 258)",
+        "tonalRamp": [
+          "oklch(15% 0.002 258)",
+          "oklch(25% 0.003 258)",
+          "oklch(37% 0.005 258)",
+          "oklch(50% 0.006 258)",
+          "oklch(62% 0.006 258)",
+          "oklch(74% 0.005 258)",
+          "oklch(85% 0.003 258)",
+          "oklch(95% 0.002 258)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "oklch(40.8% 0.007 154)",
+        "tonalRamp": [
+          "oklch(15% 0.002 154)",
+          "oklch(25% 0.003 154)",
+          "oklch(37% 0.005 154)",
+          "oklch(50% 0.006 154)",
+          "oklch(62% 0.006 154)",
+          "oklch(74% 0.005 154)",
+          "oklch(85% 0.003 154)",
+          "oklch(95% 0.002 154)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(87.4% 0.012 129)",
+        "tonalRamp": [
+          "oklch(15% 0.003 129)",
+          "oklch(25% 0.005 129)",
+          "oklch(37% 0.008 129)",
+          "oklch(50% 0.011 129)",
+          "oklch(62% 0.01 129)",
+          "oklch(74% 0.008 129)",
+          "oklch(85% 0.005 129)",
+          "oklch(95% 0.003 129)"
+        ]
+      },
+      "medal": {
+        "role": "neutral",
+        "displayName": "Medal Paper",
+        "canonical": "oklch(97.3% 0.008 91)",
+        "tonalRamp": [
+          "oklch(15% 0.002 91)",
+          "oklch(25% 0.004 91)",
+          "oklch(37% 0.005 91)",
+          "oklch(50% 0.007 91)",
+          "oklch(62% 0.007 91)",
+          "oklch(74% 0.005 91)",
+          "oklch(85% 0.004 91)",
+          "oklch(95% 0.002 91)"
+        ]
+      },
+      "verde": {
+        "role": "secondary",
+        "displayName": "1 Leu Green",
+        "canonical": "oklch(53.1% 0.124 141)",
+        "tonalRamp": [
+          "oklch(15% 0.034 141)",
+          "oklch(25% 0.056 141)",
+          "oklch(37% 0.083 141)",
+          "oklch(50% 0.113 141)",
+          "oklch(62% 0.108 141)",
+          "oklch(74% 0.081 141)",
+          "oklch(85% 0.056 141)",
+          "oklch(95% 0.034 141)"
+        ]
+      },
+      "violet": {
+        "role": "secondary",
+        "displayName": "5 Lei Violet",
+        "canonical": "oklch(48.0% 0.124 301)",
+        "tonalRamp": [
+          "oklch(15% 0.034 301)",
+          "oklch(25% 0.056 301)",
+          "oklch(37% 0.083 301)",
+          "oklch(50% 0.113 301)",
+          "oklch(62% 0.108 301)",
+          "oklch(74% 0.081 301)",
+          "oklch(85% 0.056 301)",
+          "oklch(95% 0.034 301)"
+        ]
+      },
+      "rosu": {
+        "role": "secondary",
+        "displayName": "10 Lei Rose",
+        "canonical": "oklch(51.0% 0.151 353)",
+        "tonalRamp": [
+          "oklch(15% 0.041 353)",
+          "oklch(25% 0.069 353)",
+          "oklch(37% 0.102 353)",
+          "oklch(50% 0.137 353)",
+          "oklch(62% 0.132 353)",
+          "oklch(74% 0.099 353)",
+          "oklch(85% 0.069 353)",
+          "oklch(95% 0.041 353)"
+        ]
+      },
+      "ocru": {
+        "role": "secondary",
+        "displayName": "50 Lei Ochre",
+        "canonical": "oklch(58.1% 0.115 85)",
+        "tonalRamp": [
+          "oklch(15% 0.031 85)",
+          "oklch(25% 0.052 85)",
+          "oklch(37% 0.077 85)",
+          "oklch(50% 0.105 85)",
+          "oklch(62% 0.1 85)",
+          "oklch(74% 0.075 85)",
+          "oklch(85% 0.052 85)",
+          "oklch(95% 0.031 85)"
+        ]
+      },
+      "albastru": {
+        "role": "secondary",
+        "displayName": "100 Lei Blue",
+        "canonical": "oklch(47.1% 0.115 257)",
+        "tonalRamp": [
+          "oklch(15% 0.031 257)",
+          "oklch(25% 0.052 257)",
+          "oklch(37% 0.077 257)",
+          "oklch(50% 0.105 257)",
+          "oklch(62% 0.1 257)",
+          "oklch(74% 0.075 257)",
+          "oklch(85% 0.052 257)",
+          "oklch(95% 0.031 257)"
+        ]
+      },
+      "turcoaz": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "canonical": "oklch(54.2% 0.085 189)",
+        "tonalRamp": [
+          "oklch(15% 0.023 189)",
+          "oklch(25% 0.039 189)",
+          "oklch(37% 0.057 189)",
+          "oklch(50% 0.077 189)",
+          "oklch(62% 0.074 189)",
+          "oklch(74% 0.056 189)",
+          "oklch(85% 0.039 189)",
+          "oklch(95% 0.023 189)"
+        ]
+      },
+      "over": {
+        "role": "tertiary",
+        "displayName": "Over-Budget Red",
+        "canonical": "oklch(50.1% 0.178 29)",
+        "tonalRamp": [
+          "oklch(15% 0.049 29)",
+          "oklch(25% 0.081 29)",
+          "oklch(37% 0.12 29)",
+          "oklch(50% 0.162 29)",
+          "oklch(62% 0.155 29)",
+          "oklch(74% 0.117 29)",
+          "oklch(85% 0.081 29)",
+          "oklch(95% 0.049 29)"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Near-Limit Ochre",
+        "canonical": "oklch(50.8% 0.108 73)",
+        "tonalRamp": [
+          "oklch(15% 0.029 73)",
+          "oklch(25% 0.049 73)",
+          "oklch(37% 0.073 73)",
+          "oklch(50% 0.098 73)",
+          "oklch(62% 0.094 73)",
+          "oklch(74% 0.071 73)",
+          "oklch(85% 0.049 73)",
+          "oklch(95% 0.029 73)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action Ink",
+        "canonical": "oklch(20.4% 0.007 258)",
+        "tonalRamp": [
+          "oklch(15% 0.002 258)",
+          "oklch(25% 0.003 258)",
+          "oklch(37% 0.005 258)",
+          "oklch(50% 0.006 258)",
+          "oklch(62% 0.006 258)",
+          "oklch(74% 0.005 258)",
+          "oklch(85% 0.003 258)",
+          "oklch(95% 0.002 258)"
+        ]
+      },
+      "on-action": {
+        "role": "neutral",
+        "displayName": "On-Action Paper",
+        "canonical": "oklch(98.0% 0.005 118)",
+        "tonalRamp": [
+          "oklch(15% 0.001 118)",
+          "oklch(25% 0.002 118)",
+          "oklch(37% 0.003 118)",
+          "oklch(50% 0.005 118)",
+          "oklch(62% 0.004 118)",
+          "oklch(74% 0.003 118)",
+          "oklch(85% 0.002 118)",
+          "oklch(95% 0.001 118)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Rămas figure",
+        "purpose": "The month's remaining figure only; proportional lining numerals, unit at 0.42em weight 600."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Onboarding and paywall titles."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Section headings; month name at 600."
+      },
+      "amount-input": {
+        "displayName": "Amount input",
+        "purpose": "Amount field in the add sheet."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Onboarding intro, ink-2, max 40ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; names and amounts at 600."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta, notes, field labels, tabs, errors. The 16px floor."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 -8px 32px rgba(0,0,0,.18)",
+        "purpose": "Add sheet over a rgba(10,12,10,.45) scrim."
+      },
+      {
+        "name": "add-lift",
+        "value": "0 6px 18px rgba(0,0,0,.22)",
+        "purpose": "Central add button raised out of the tab bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "counter-roll",
+        "value": "GSAP 0.9s expo.out",
+        "purpose": "Rămas figure rolls to its new value; jumps under reduced motion."
+      },
+      {
+        "name": "sheet-in",
+        "value": "GSAP 0.45s expo.out (yPercent 100 to 0); scrim 0.25s power2.out",
+        "purpose": "Add sheet opens; skipped under reduced motion."
+      },
+      {
+        "name": "sheet-out",
+        "value": "GSAP 0.25s power2.in",
+        "purpose": "Add sheet closes; instant under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "column",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one press-most action per screen (Salvează, Începe).",
+      "html": "<button class=\"ds-btn-primary\">Salvează plata</button>",
+      "css": ".ds-btn-primary{font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);font-size:17px;font-weight:600;min-height:52px;padding:12px 20px;border-radius:26px;border:1px solid var(--action,#15171a);background:var(--action,#15171a);color:var(--on-action,#f8f9f5);width:100%;cursor:pointer}.ds-btn-primary:focus-visible{outline:2px solid var(--albastru,#2c5b9a);outline-offset:2px}.ds-btn-primary:disabled{opacity:.45}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action.",
+      "html": "<button class=\"ds-btn\">Exportă copia</button>",
+      "css": ".ds-btn{font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);font-size:17px;font-weight:600;min-height:52px;padding:12px 20px;border-radius:26px;border:1px solid var(--rule,#d3d7cf);background:var(--sheet,#f8f9f5);color:var(--ink,#15171a);cursor:pointer}.ds-btn:focus-visible{outline:2px solid var(--albastru,#2c5b9a);outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Delete (the payment stays, struck through).",
+      "html": "<button class=\"ds-btn-danger\">Șterge plata</button>",
+      "css": ".ds-btn-danger{font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);font-size:17px;font-weight:600;min-height:52px;padding:12px 20px;border-radius:26px;border:1px solid color-mix(in srgb,var(--over,#b3261e) 40%,var(--rule,#d3d7cf));background:var(--sheet,#f8f9f5);color:var(--over,#b3261e);cursor:pointer}.ds-btn-danger:focus-visible{outline:2px solid var(--albastru,#2c5b9a);outline-offset:2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Single choice: who paid, how, essential.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Card</button><button class=\"ds-chip\" aria-pressed=\"false\">Numerar</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);font-size:17px;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--rule,#d3d7cf);background:var(--sheet,#f8f9f5);color:var(--ink,#15171a);cursor:pointer}.ds-chip[aria-pressed=true]{border:2px solid var(--ink,#15171a);font-weight:600;padding:7px 13px}.ds-chip:focus-visible{outline:2px solid var(--albastru,#2c5b9a);outline-offset:2px}"
+    },
+    {
+      "name": "Amount Input",
+      "kind": "input",
+      "refersTo": "input-money",
+      "description": "The amount field in the add sheet; label above, ink border on focus.",
+      "html": "<label class=\"ds-field\"><span>Suma</span><input class=\"ds-input\" inputmode=\"decimal\" placeholder=\"0 lei\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);color:var(--ink,#15171a)}.ds-field>span{font-size:16px;font-weight:600}.ds-input{font:inherit;font-size:32px;font-weight:700;letter-spacing:-.02em;min-height:64px;padding:10px 12px;border:1px solid var(--rule,#d3d7cf);border-radius:10px;background:var(--sheet,#f8f9f5);color:inherit}.ds-input:focus{border-color:var(--ink,#15171a);outline:none}.ds-input::placeholder{color:var(--ink-2,#474b48)}"
+    },
+    {
+      "name": "Category Row",
+      "kind": "custom",
+      "refersTo": "medal",
+      "description": "Medal with ink rosette, name, spent/budget, category-ink bar, fixed-cell state mark.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-medal\"><svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"#3f7d34\" stroke-width=\".6\" opacity=\".35\"/></svg></span><div><div class=\"ds-line\"><b>Cumpărături de mâncare</b><span class=\"ds-over\">peste cu 132 lei<i class=\"ds-mark\"></i></span></div><div class=\"ds-meta\">1.932 lei din 1.800 lei</div><div class=\"ds-bar\"><span style=\"width:100%;background:var(--verde,#3f7d34)\"></span></div></div></div>",
+      "css": ".ds-row{font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);font-size:17px;color:var(--ink,#15171a);display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:12px 0;min-height:72px;border-top:1px solid var(--rule,#d3d7cf);border-bottom:1px solid var(--rule,#d3d7cf)}.ds-medal{width:56px;height:56px;border-radius:50%;background:var(--medal,#f8f6f0);display:grid;place-items:center}.ds-medal svg{width:100%;height:100%}.ds-line{display:flex;justify-content:space-between;gap:12px}.ds-over{color:var(--over,#b3261e);font-weight:600}.ds-mark{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--over,#b3261e);margin-left:8px;vertical-align:middle}.ds-meta{color:var(--ink-2,#474b48);font-size:16px}.ds-bar{height:4px;border-radius:2px;background:var(--rule,#d3d7cf);margin-top:8px;overflow:hidden}.ds-bar>span{display:block;height:100%}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "button-add",
+      "description": "Bottom tabs with the raised central add button.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>Luna</button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M8 7h12M8 12h12M8 17h12\"/></svg>Plăți</button><button class=\"ds-add\" aria-label=\"Adaugă plată\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M4 19V9M10 19V5M16 19v-7M21 19H3\"/></svg>Buget</button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"5\" cy=\"12\" r=\"1.2\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/><circle cx=\"19\" cy=\"12\" r=\"1.2\"/></svg>Mai mult</button></nav>",
+      "css": ".ds-tabs{font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:center;padding:6px 8px;margin-top:30px;background:color-mix(in srgb,var(--paper,#f1eee6) 94%,transparent);border-top:1px solid var(--rule,#d3d7cf)}.ds-tab{font:inherit;font-size:16px;display:grid;justify-items:center;gap:2px;min-height:56px;padding:6px 0;border:0;background:none;color:var(--ink-2,#474b48);cursor:pointer}.ds-tab[aria-current=page]{color:var(--ink,#15171a);font-weight:700}.ds-add{width:64px;height:64px;border-radius:50%;border:0;background:var(--action,#15171a);color:var(--on-action,#f8f9f5);display:grid;place-items:center;justify-self:center;margin-top:-22px;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}.ds-tab:focus-visible,.ds-add:focus-visible{outline:2px solid var(--albastru,#2c5b9a);outline-offset:2px}"
+    },
+    {
+      "name": "Callout",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "The only boxed container: setup prompts and warnings.",
+      "html": "<p class=\"ds-callout\">Scrie venitul vostru în <b>Buget</b> ca să vezi cât rămâne.</p>",
+      "css": ".ds-callout{font-family:var(--font, 'Schibsted Grotesk', 'Segoe UI', system-ui, sans-serif);font-size:17px;line-height:1.45;color:var(--ink,#15171a);border:1px solid var(--rule,#d3d7cf);background:var(--sheet,#f8f9f5);border-radius:10px;padding:14px 16px;margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Leu Note",
+    "overview": "The household budget reads like Romanian money. The ground is bone security paper, text is near-black ink, and every category carries a banknote-intaglio engraving on a paper disc, ringed by a faint guilloche rosette printed in that category's denomination ink. The one ornament at page scale is a guilloche band (hypotrochoid curves in the 1 leu green, 5 lei violet and 100 lei blue) behind the month figure. Everything else is plain: standard web controls, 1px rules, one phone column.\n\nHierarchy comes from scale contrast, not from boxes. The \"Rămas luna asta\" figure is set huge and everything below it is a calm list. Nothing disappears: a deleted payment stays in the list, struck through. State is a mark in a fixed cell (filled red dot = over, ochre ring = close, empty = fine). The system refuses the fintech default of blue-white cards and donut charts.\n\nDensity is that of a ledger: rows of at least 72px separated by 1px rules, 16px side gutters, 32px between sections, and a bottom tab bar in the thumb zone.",
+    "keyCharacteristics": [
+      "Bone paper ground, near-black ink, the leu denomination inks as category colours.",
+      "Raster intaglio engravings on paper medals; a guilloche band as the only page ornament.",
+      "One phone column (max 560px), rows divided by 1px rules, no cards.",
+      "A huge proportional-lining figure over the guilloche band; it rolls to its new value with GSAP.",
+      "Light and dark schemes; in dark, the medal disc stays paper-coloured so the engravings keep their ground."
+    ],
+    "rules": [
+      {
+        "name": "The Two Reds Rule",
+        "body": "The over-budget red (over) and the 10 lei rose (rosu) never merge. Red means over budget and nothing else; a category's ink must never read as an alarm.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Is Identity Rule",
+        "body": "Category inks mark which category, never how it is doing. State is carried by the over/warn colours and the fixed-cell mark.",
+        "section": "colors"
+      },
+      {
+        "name": "The 16px Floor Rule",
+        "body": "No visible text is smaller than 16px, at any role.",
+        "section": "typography"
+      },
+      {
+        "name": "The Proportional Figure Rule",
+        "body": "Amounts use proportional lining numerals (`lining-nums`), not `tnum`: Schibsted Grotesk's tabular figures space the thousands separator and decimal comma too wide. Columns of amounts align by right-aligning the cell instead.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Two Lifts Rule",
+        "body": "Only the add sheet and the add button cast shadows. Lists, callouts, chips and inputs stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every category illustration as a raster banknote-intaglio engraving (hatched line, paper ground cut to transparent), shown on the medal disc; new ones come from generated sheets cut by `scripts_cut.py` into `web/public/ilustratii/`.",
+      "**Do** colour a category only through its denomination ink, on its bar and rosette.",
+      "**Do** keep the over-budget red (#b3261e) distinct from the 10 lei rose (#a3386e).",
+      "**Do** keep a deleted payment in the list, struck through, in secondary ink.",
+      "**Do** set amounts in proportional lining numerals and right-align them.",
+      "**Do** separate content with 1px hairline rules.",
+      "**Do** run all motion through GSAP and give every animation a `prefers-reduced-motion` path that skips it.",
+      "**Do** keep visible text at 16px or larger and tap targets at 44px or larger."
+    ],
+    "donts": [
+      "**Don't** set any visible text below 16px.",
+      "**Don't** use Inter or Roboto.",
+      "**Don't** use purple or blue gradients; the violet and blue inks are flat denomination colours, never gradients.",
+      "**Don't** use glass, backdrop blur or glow.",
+      "**Don't** add eyebrow or kicker labels above headings.",
+      "**Don't** build 3-column icon card grids, or any cards for list content.",
+      "**Don't** draw illustrations with CSS shapes or as flat vector art; the guilloche and rosettes are the only vector ornament.",
+      "**Don't** add ornament beyond the guilloche band and the medal rosettes.",
+      "**Don't** use `tnum` on amounts.",
+      "**Don't** add shadows beyond the sheet lift and the add-button lift.",
+      "**Don't** animate with CSS keyframes, Framer Motion or hand-rolled timelines."
+    ]
+  }
+}
